@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://buv2txk1hpqb7" path="res://LAVENNES_Cyril_git/sprite/player/Idle (32x32).png" id="2_lh63x"]
 [ext_resource type="Texture2D" uid="uid://dmf3yplvct2cp" path="res://LAVENNES_Cyril_git/sprite/player/Jump (32x32).png" id="3_jgpf6"]
 [ext_resource type="Texture2D" uid="uid://dk1leo6obj4om" path="res://LAVENNES_Cyril_git/sprite/player/Run (32x32).png" id="4_h2ns2"]
+[ext_resource type="AudioStream" uid="uid://bwaymayro2r5k" path="res://LAVENNES_Cyril_git/sprite/sounds/jump.wav" id="6_jgpf6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3b1je"]
 atlas = ExtResource("1_pdvs8")
@@ -151,7 +152,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_p54qi")
 }],
 "loop": 1,
-"name": &"hit",
+"name": &"dying",
 "speed": 20.0
 }, {
 "frames": [{
@@ -197,7 +198,7 @@ animations = [{
 "texture": ExtResource("3_jgpf6")
 }],
 "loop": 1,
-"name": &"jump",
+"name": &"jumping",
 "speed": 20.0
 }, {
 "frames": [{
@@ -238,7 +239,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_k25tv")
 }],
 "loop": 1,
-"name": &"run",
+"name": &"running",
 "speed": 20.0
 }]
 
@@ -258,3 +259,6 @@ autoplay = "idle"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=831947879]
 position = Vector2(0.5, 3.5)
 shape = SubResource("RectangleShape2D_n3vra")
+
+[node name="JumpSound" type="AudioStreamPlayer2D" parent="." unique_id=1229126848]
+stream = ExtResource("6_jgpf6")
