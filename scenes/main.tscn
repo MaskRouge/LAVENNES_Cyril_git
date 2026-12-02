@@ -1,8 +1,26 @@
 [gd_scene format=3 uid="uid://ycl7nv2q1nsk"]
 
-[ext_resource type="PackedScene" uid="uid://cf03wr6hu4vdk" path="res://LAVENNES_Cyril_git/scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="Texture2D" uid="uid://cx71tyjo62gs4" path="res://LAVENNES_Cyril_git/icon.svg" id="1_ol0j0"]
+[ext_resource type="PackedScene" uid="uid://cf03wr6hu4vdk" path="res://LAVENNES_Cyril_git/scenes/player.tscn" id="2_jvjiw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n3vra"]
+size = Vector2(127.999985, 127.999985)
 
 [node name="Main" type="Node2D" unique_id=49448349]
 
-[node name="Player" parent="." unique_id=1465407544 instance=ExtResource("1_o5qli")]
-position = Vector2(602, 327)
+[node name="Player" parent="." unique_id=1465407544 instance=ExtResource("2_jvjiw")]
+position = Vector2(602, 298)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1943871128]
+position = Vector2(606, 327)
+scale = Vector2(3, 3)
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=47669758]
+position = Vector2(0, 40.666668)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_ol0j0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1290021224]
+position = Vector2(0, 40.66667)
+scale = Vector2(0.25, 0.25)
+shape = SubResource("RectangleShape2D_n3vra")
