@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://ycl7nv2q1nsk"]
+
+[ext_resource type="PackedScene" uid="uid://cf03wr6hu4vdk" path="res://LAVENNES_Cyril_git/scenes/player.tscn" id="1_o5qli"]
+
+[node name="Main" type="Node2D" unique_id=49448349]
+
+[node name="Player" parent="." unique_id=1465407544 instance=ExtResource("1_o5qli")]
+position = Vector2(602, 327)
