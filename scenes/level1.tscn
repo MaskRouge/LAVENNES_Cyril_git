@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cd4vdhrph8cpb" path="res://LAVENNES_Cyril_git/sprite/background/Green.png" id="1_cnynb"]
 [ext_resource type="PackedScene" uid="uid://cf03wr6hu4vdk" path="res://LAVENNES_Cyril_git/scenes/player.tscn" id="2_dcynf"]
 [ext_resource type="PackedScene" uid="uid://dqy3koh432ond" path="res://LAVENNES_Cyril_git/scenes/snail.tscn" id="4_tag5r"]
+[ext_resource type="PackedScene" uid="uid://7vycnxvb1yg7" path="res://LAVENNES_Cyril_git/scenes/apple.tscn" id="5_wou5n"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tbu1r"]
 texture = ExtResource("1_2lfcs")
@@ -326,3 +327,11 @@ position = Vector2(1145.6667, 636)
 
 [node name="Snail2" parent="Enemies" unique_id=1639126882 instance=ExtResource("4_tag5r")]
 position = Vector2(505.33334, 636)
+
+[node name="Apples" type="Node2D" parent="." unique_id=2133448002]
+
+[node name="Apple" parent="Apples" unique_id=1248133761 instance=ExtResource("5_wou5n")]
+position = Vector2(203.66666, 535)
+
+[node name="Apple2" parent="Apples" unique_id=1024273859 instance=ExtResource("5_wou5n")]
+position = Vector2(122.999985, 429)

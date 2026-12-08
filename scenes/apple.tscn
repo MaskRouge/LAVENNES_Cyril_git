@@ -1,6 +1,33 @@
 [gd_scene format=3 uid="uid://7vycnxvb1yg7"]
 
 [ext_resource type="Texture2D" uid="uid://cs3rab8iyjfs1" path="res://LAVENNES_Cyril_git/sprite/Collectibles/Apple.png" id="1_ky3r6"]
+[ext_resource type="Texture2D" uid="uid://8bhjkhbtcnub" path="res://LAVENNES_Cyril_git/sprite/Collectibles/Collected.png" id="1_s7rr4"]
+[ext_resource type="Script" uid="uid://dqqlhx7x42psj" path="res://LAVENNES_Cyril_git/script/apple.gd" id="1_uwbev"]
+[ext_resource type="AudioStream" uid="uid://4r5vgg02p71t" path="res://LAVENNES_Cyril_git/sprite/sounds/collect_apple.wav" id="4_7ne06"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8blg0"]
+atlas = ExtResource("1_s7rr4")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nb67i"]
+atlas = ExtResource("1_s7rr4")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p5v3e"]
+atlas = ExtResource("1_s7rr4")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e6700"]
+atlas = ExtResource("1_s7rr4")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_syx7m"]
+atlas = ExtResource("1_s7rr4")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_67ovb"]
+atlas = ExtResource("1_s7rr4")
+region = Rect2(160, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s7rr4"]
 atlas = ExtResource("1_ky3r6")
@@ -74,6 +101,29 @@ region = Rect2(512, 0, 32, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_8blg0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nb67i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p5v3e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e6700")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_syx7m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_67ovb")
+}],
+"loop": 1,
+"name": &"collected",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_s7rr4")
 }, {
 "duration": 1.0,
@@ -129,12 +179,26 @@ animations = [{
 "speed": 20.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_ky3r6"]
+radius = 22.0
+
 [node name="Apple" type="Area2D" unique_id=1248133761]
+script = ExtResource("1_uwbev")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2038090774]
 texture_filter = 1
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_n3vra")
+animation = &"collected"
 autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1575745000]
+position = Vector2(-1, -5)
+shape = SubResource("CircleShape2D_ky3r6")
+
+[node name="CollectedSound" type="AudioStreamPlayer2D" parent="." unique_id=1721268965]
+stream = ExtResource("4_7ne06")
+pitch_scale = 1.5
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="animation_looped" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_looped"]
