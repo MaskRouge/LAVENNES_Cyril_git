@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://dqy3koh432ond"]
+
+[ext_resource type="Texture2D" uid="uid://b8ofdy7w7ebdu" path="res://LAVENNES_Cyril_git/sprite/Snail/Walk (38x24).png" id="1_qkk11"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_03ii3"]
+atlas = ExtResource("1_qkk11")
+region = Rect2(0, 0, 38, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_id3j1"]
+atlas = ExtResource("1_qkk11")
+region = Rect2(38, 0, 38, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ha0q6"]
+atlas = ExtResource("1_qkk11")
+region = Rect2(76, 0, 38, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_htlru"]
+atlas = ExtResource("1_qkk11")
+region = Rect2(114, 0, 38, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ij57v"]
+atlas = ExtResource("1_qkk11")
+region = Rect2(152, 0, 38, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0457w"]
+atlas = ExtResource("1_qkk11")
+region = Rect2(190, 0, 38, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0xes1"]
+atlas = ExtResource("1_qkk11")
+region = Rect2(228, 0, 38, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_totpi"]
+atlas = ExtResource("1_qkk11")
+region = Rect2(266, 0, 38, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bih6l"]
+atlas = ExtResource("1_qkk11")
+region = Rect2(304, 0, 38, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6sgqt"]
+atlas = ExtResource("1_qkk11")
+region = Rect2(342, 0, 38, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vnrru"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_03ii3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_id3j1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ha0q6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_htlru")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ij57v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0457w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0xes1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_totpi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bih6l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6sgqt")
+}],
+"loop": 1,
+"name": &"running",
+"speed": 20.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rmdw4"]
+size = Vector2(32, 15)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7bdnc"]
+radius = 11.333333
+
+[node name="Snail" type="Area2D" unique_id=372638121]
+scale = Vector2(3, 3)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1396893245]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_vnrru")
+animation = &"running"
+autoplay = "running"
+frame = 8
+frame_progress = 0.3172934
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=650935818]
+position = Vector2(2, 4.5)
+shape = SubResource("RectangleShape2D_rmdw4")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=212971840]
+position = Vector2(6.666667, 0.33333337)
+shape = SubResource("CircleShape2D_7bdnc")

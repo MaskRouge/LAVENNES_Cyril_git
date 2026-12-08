@@ -5,3 +5,4 @@
 [node name="Main" type="Node2D" unique_id=49448349]
 
 [node name="LevelRoot" parent="." unique_id=860302802 instance=ExtResource("2_ol0j0")]
+scale = Vector2(1, 1)
