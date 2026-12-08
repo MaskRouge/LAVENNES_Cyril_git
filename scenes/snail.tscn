@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dqy3koh432ond"]
 
+[ext_resource type="Script" uid="uid://bhxgj6o284v8g" path="res://LAVENNES_Cyril_git/script/snail.gd" id="1_03ii3"]
 [ext_resource type="Texture2D" uid="uid://b8ofdy7w7ebdu" path="res://LAVENNES_Cyril_git/sprite/Snail/Walk (38x24).png" id="1_qkk11"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_03ii3"]
@@ -93,6 +94,7 @@ radius = 11.333333
 
 [node name="Snail" type="Area2D" unique_id=372638121]
 scale = Vector2(3, 3)
+script = ExtResource("1_03ii3")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1396893245]
 texture_filter = 1
@@ -109,3 +111,10 @@ shape = SubResource("RectangleShape2D_rmdw4")
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=212971840]
 position = Vector2(6.666667, 0.33333337)
 shape = SubResource("CircleShape2D_7bdnc")
+
+[node name="Timer" type="Timer" parent="." unique_id=375197456]
+wait_time = 2.0
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
