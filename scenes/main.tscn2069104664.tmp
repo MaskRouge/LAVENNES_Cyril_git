@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ycl7nv2q1nsk"]
+
+[ext_resource type="Script" uid="uid://cn7slunhhxnl7" path="res://LAVENNES_Cyril_git/script/main.gd" id="1_ol0j0"]
+[ext_resource type="PackedScene" uid="uid://cyixqsex7wudy" path="res://LAVENNES_Cyril_git/scenes/level1.tscn" id="2_ol0j0"]
+
+[node name="Main" type="Node2D" unique_id=49448349]
+script = ExtResource("1_ol0j0")
+
+[node name="LevelRoot" parent="." unique_id=860302802 instance=ExtResource("2_ol0j0")]
+scale = Vector2(1, 1)

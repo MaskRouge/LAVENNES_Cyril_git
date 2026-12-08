@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dmf3yplvct2cp" path="res://LAVENNES_Cyril_git/sprite/player/Jump (32x32).png" id="3_jgpf6"]
 [ext_resource type="Texture2D" uid="uid://dk1leo6obj4om" path="res://LAVENNES_Cyril_git/sprite/player/Run (32x32).png" id="4_h2ns2"]
 [ext_resource type="AudioStream" uid="uid://bwaymayro2r5k" path="res://LAVENNES_Cyril_git/sprite/sounds/jump.wav" id="6_jgpf6"]
+[ext_resource type="AudioStream" uid="uid://b12oqf3brilk2" path="res://LAVENNES_Cyril_git/sprite/sounds/death.wav" id="7_h2ns2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3b1je"]
 atlas = ExtResource("1_pdvs8")
@@ -262,3 +263,6 @@ shape = SubResource("RectangleShape2D_n3vra")
 
 [node name="JumpSound" type="AudioStreamPlayer2D" parent="." unique_id=1229126848]
 stream = ExtResource("6_jgpf6")
+
+[node name="DeathSound" type="AudioStreamPlayer2D" parent="." unique_id=656680007]
+stream = ExtResource("7_h2ns2")
