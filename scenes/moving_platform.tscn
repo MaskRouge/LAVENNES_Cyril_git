@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://xonluaie86y0"]
+
+[ext_resource type="Texture2D" uid="uid://dhodojnv7q3ej" path="res://LAVENNES_Cyril_git/sprite/TileMap/Terrain (16x16).png" id="1_tomdd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tonl4"]
+size = Vector2(48, 16)
+
+[sub_resource type="Animation" id="Animation_nsook"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_3d7go"]
+resource_name = "move"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(80, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_oyh7d"]
+_data = {
+&"RESET": SubResource("Animation_nsook"),
+&"move": SubResource("Animation_3d7go")
+}
+
+[node name="MoovingPlatform" type="Node2D" unique_id=789352233]
+scale = Vector2(3, 3)
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="." unique_id=163832246]
+
+[node name="Sprite2D" type="Sprite2D" parent="AnimatableBody2D" unique_id=967793888]
+texture_filter = 1
+texture = ExtResource("1_tomdd")
+region_enabled = true
+region_rect = Rect2(96, 128, 48, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D" unique_id=73418850]
+shape = SubResource("RectangleShape2D_tonl4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimatableBody2D" unique_id=1115667494]
+libraries/ = SubResource("AnimationLibrary_oyh7d")
+autoplay = &"move"

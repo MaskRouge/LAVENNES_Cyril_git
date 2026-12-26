@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://ycl7nv2q1nsk"]
 
 [ext_resource type="Script" uid="uid://cn7slunhhxnl7" path="res://LAVENNES_Cyril_git/script/main.gd" id="1_ol0j0"]
-[ext_resource type="PackedScene" uid="uid://cyixqsex7wudy" path="res://LAVENNES_Cyril_git/scenes/level1.tscn" id="2_ol0j0"]
+[ext_resource type="PackedScene" uid="uid://cyixqsex7wudy" path="res://LAVENNES_Cyril_git/scenes/Level/level1.tscn" id="2_ol0j0"]
 [ext_resource type="FontFile" uid="uid://c51s04wfsaxd7" path="res://LAVENNES_Cyril_git/sprite/fonts/Square-Black.ttf" id="3_jvjiw"]
+[ext_resource type="AudioStream" uid="uid://ciswbkwkplik7" path="res://LAVENNES_Cyril_git/sprite/sounds/music.ogg" id="4_nm0xa"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ol0j0"]
 bg_color = Color(0.69634295, 0.10671554, 0.20135775, 1)
@@ -20,7 +21,6 @@ shadow_size = 5
 script = ExtResource("1_ol0j0")
 
 [node name="LevelRoot" parent="." unique_id=860302802 instance=ExtResource("2_ol0j0")]
-scale = Vector2(1, 1)
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=706917119]
 
@@ -51,3 +51,16 @@ grow_vertical = 2
 theme_override_fonts/font = ExtResource("3_jvjiw")
 theme_override_font_sizes/font_size = 32
 text = "SCORE: 0"
+
+[node name="Fade" type="ColorRect" parent="HUD" unique_id=1191705717]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=799231209]
+stream = ExtResource("4_nm0xa")
+autoplay = true
